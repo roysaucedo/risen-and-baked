@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Risen &amp; Baked | Small Batch Sourdough &amp; Bakes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Risen &amp; Baked is a small batch, faith driven bakery serving artisan sourdough and handcrafted treats at local markets and pop ups in Orange County.">
+  <!-- Google Font: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue: #CDE8FD;
+      --pink: #FFDAE1;
+      --dark-pink: #ED6490;
+      --text: #222222;
+      --muted: #555555;
+      --bg-light: #FFFFFF;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.06);
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --transition-fast: 0.2s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF6F8 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 20% 20%, var(--pink), var(--dark-pink));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px rgba(237, 100, 144, 0.45);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-text span:first-child {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.05rem;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      position: relative;
+      padding-bottom: 0.1rem;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--dark-pink);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--dark-pink);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0.55rem 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--dark-pink), #ff8fb4);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(237, 100, 144, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 36px rgba(237, 100, 144, 0.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark-pink);
+      border: 1px solid rgba(237, 100, 144, 0.5);
+    }
+
+    .btn-outline:hover {
+      background: rgba(237, 100, 144, 0.06);
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      margin: 4px 0;
+      border-radius: 999px;
+      background: var(--text);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--dark-pink);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title span {
+      color: var(--dark-pink);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-subtitle strong {
+      color: var(--text);
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(205, 232, 253, 0.65);
+    }
+
+    .hero-meta-item:nth-child(2) {
+      background: rgba(255, 218, 225, 0.8);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--dark-pink);
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      background: #fff;
+      border-radius: var(--radius-xl);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 0% 0%, rgba(255, 218, 225, 0.55), transparent 55%), radial-gradient(circle at 100% 100%, rgba(205, 232, 253, 0.65), transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-bake {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-bake-photo {
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffe5eb, #fff8fa);
+      padding: 0.3rem;
+      box-shadow: 0 12px 32px rgba(126, 86, 82, 0.16);
+    }
+
+    .photo-placeholder {
+      border-radius: 12px;
+      background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 5px, rgba(255, 218, 225, 0.7) 5px, rgba(255, 218, 225, 0.7) 10px);
+      padding: 1.8rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      gap: 0.25rem;
+    }
+
+    .photo-placeholder span {
+      font-weight: 600;
+      color: var(--dark-pink);
+    }
+
+    .hero-bake-copy h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-bake-copy p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(237, 100, 144, 0.25);
+      color: var(--muted);
+    }
+
+    .hero-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-floating {
+      position: absolute;
+      right: -4px;
+      bottom: -8px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: flex-end;
+    }
+
+    .hero-chip {
+      background: #fff;
+      border-radius: 16px;
+      padding: 0.35rem 0.8rem;
+      font-size: 0.7rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hero-chip strong {
+      color: var(--dark-pink);
+    }
+
+    /* Sections */
+    section {
+      padding: 3rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      color: var(--dark-pink);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin: 0.25rem auto 0;
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.7rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .about-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .about-list li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      gap: 0.4rem;
+      align-items: flex-start;
+    }
+
+    .about-dot {
+      width: 6px;
+      height: 6px;
+      margin-top: 0.42rem;
+      border-radius: 50%;
+      background: var(--dark-pink);
+      flex-shrink: 0;
+    }
+
+    .about-side {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .about-pill {
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.8rem;
+      background: rgba(205, 232, 253, 0.8);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      justify-content: flex-start;
+      max-width: max-content;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .stat-card {
+      border-radius: 1rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.8rem;
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.04);
+    }
+
+    .stat-card span:first-child {
+      display: block;
+      font-weight: 600;
+      color: var(--dark-pink);
+    }
+
+    .stat-card span:last-child {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Signature bakes */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 1.3rem 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      height: 100%;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--dark-pink);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .card-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .card-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .chip {
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 218, 225, 0.9);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--dark-pink);
+    }
+
+    /* Markets */
+    .markets {
+      background: linear-gradient(120deg, rgba(205, 232, 253, 0.35), rgba(255, 218, 225, 0.4));
+    }
+
+    .markets-inner {
+      border-radius: var(--radius-xl);
+      padding: 1.9rem 1.6rem;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .markets-list {
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .market-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+      padding-bottom: 0.4rem;
+    }
+
+    .market-item-main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .market-name {
+      font-weight: 600;
+    }
+
+    .market-detail {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .market-tag {
+      font-size: 0.75rem;
+      color: var(--dark-pink);
+    }
+
+    .markets-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.7rem;
+    }
+
+    .markets-side {
+      padding: 1.1rem;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #CDE8FD, #FFDAE1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .markets-side-inner {
+      position: relative;
+      z-index: 1;
+      font-size: 0.85rem;
+      color: #3b2b2b;
+    }
+
+    .markets-side h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .markets-side strong {
+      color: #3b2b2b;
+    }
+
+    .markets-side .btn {
+      margin-top: 0.85rem;
+    }
+
+    .markets-side::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85), transparent 65%);
+      right: -40px;
+      bottom: -40px;
+      opacity: 0.65;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .review {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.1rem 1.1rem 1.2rem;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.04);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .review-stars {
+      font-size: 0.8rem;
+      color: #f6b918;
+    }
+
+    .review-text {
+      color: var(--muted);
+    }
+
+    .review-author {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .review-meta {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FFDAE1, #CDE8FD);
+      height: 140px;
+      position: relative;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+    }
+
+    .gallery-inner {
+      position: absolute;
+      inset: 0;
+      padding: 0.7rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      font-size: 0.8rem;
+      color: #4a3939;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%);
+    }
+
+    .gallery-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      opacity: 0.85;
+    }
+
+    .gallery-title {
+      font-weight: 600;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      margin: 0.8rem 0 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-list li span {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .social-pill {
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .social-pill:hover {
+      background: rgba(255, 218, 225, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-form-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      padding: 1.6rem 1.5rem;
+    }
+
+    .contact-form-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      background: #fafafa;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(237, 100, 144, 0.8);
+      box-shadow: 0 0 0 1px rgba(237, 100, 144, 0.25);
+      background: #fff;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+      color: #2a7c46;
+      background: #e3f7ea;
+      border-radius: 0.75rem;
+      padding: 0.4rem 0.6rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 1.6rem 0 1.8rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      background: #fff;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .markets-inner,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.6rem;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .markets-side {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        position: absolute;
+        inset: 100% 0 auto 0;
+        background: rgba(255, 255, 255, 0.98);
+        flex-direction: column;
+        padding: 0.85rem 1.25rem 1rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        max-height: 0;
+        overflow: hidden;
+        transform-origin: top;
+        transform: scaleY(0.6);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      header.nav-open .nav-links {
+        max-height: 220px;
+        opacity: 1;
+        transform: scaleY(1);
+        pointer-events: auto;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        flex-direction: column;
+      }
+
+      header.nav-open .nav-toggle span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      header.nav-open .nav-toggle span:nth-child(2) {
+        opacity: 0;
+      }
+
+      header.nav-open .nav-toggle span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .hero-title {
+        font-size: 2.15rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .cards-grid,
+      .reviews-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid,
+      .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero-card {
+        margin-top: 0.4rem;
+      }
+
+      section {
+        padding: 2.4rem 0;
+      }
+
+      .markets-inner {
+        padding: 1.4rem 1.3rem;
+      }
+
+      .contact-form-card {
+        padding: 1.35rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="top">
+    <div class="container">
+      <nav class="nav">
+        <a href="#top" class="nav-brand">
+          <div class="brand-mark">RB</div>
+          <div class="brand-text">
+            <span>Risen &amp; Baked</span>
+            <span>Small Batch • Faith Driven</span>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#bakes">Signature Bakes</a>
+          <a href="#markets">Markets</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#gallery">Photos</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-cta">
+          <a href="https://www.instagram.com/risenandbaked" target="_blank" rel="noreferrer" class="btn btn-outline">Instagram</a>
+          <a href="#contact" class="btn btn-primary">Inquire for an order</a>
+        </div>
+
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-kicker">Artisan sourdough &amp; treats</div>
+          <h1 class="hero-title">
+            Small batch bakes that are <span>made with care</span> and rooted in faith.
+          </h1>
+          <p class="hero-subtitle">
+            Risen &amp; Baked is a home based bakery crafting slow fermented sourdough loaves, soft cinnamon rolls, and sweet treats that point back to the goodness of God.
+          </p>
+          <div class="hero-cta">
+            <a href="#bakes" class="btn btn-primary">View signature bakes</a>
+            <a href="#markets" class="btn btn-outline">Find us at a market</a>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span class="dot"></span> Freshly baked for each order
+            </div>
+            <div class="hero-meta-item">
+              <span class="dot"></span> Serving local markets &amp; pop ups
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-card">
+            <div class="hero-card-inner">
+              <div class="hero-tag">
+                ✨ Featured Bake • Cinnamon Roll
+              </div>
+
+              <div class="hero-bake">
+                <div class="hero-bake-photo">
+                  <div class="photo-placeholder">
+                    <span>Cinnamon roll photo</span>
+                    <div>Replace this box with your own image.</div>
+                  </div>
+                </div>
+                <div class="hero-bake-copy">
+                  <h3>Soft, warm, and perfectly sweet</h3>
+                  <p>
+                    Our small batch cinnamon rolls are baked to order with pillowy dough, rich cinnamon filling, and a smooth glaze.
+                  </p>
+                  <div class="hero-badge-row">
+                    <span class="pill">Perfect for weekend brunch</span>
+                    <span class="pill">Market best seller</span>
+                  </div>
+                  <div class="hero-note">
+                    “You can tell every item is made with care.”
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero-floating">
+                <div class="hero-chip">
+                  ⭐⭐⭐⭐⭐
+                  <strong>Local favorite</strong>
+                </div>
+                <div class="hero-chip">
+                  Fresh sourdough baked for each event
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Our story</div>
+        <h2 class="section-title">Baked in faith. Shared with joy.</h2>
+        <p class="section-subtitle">
+          Risen &amp; Baked started with a simple loaf of sourdough and a desire to bless others through hospitality, creativity, and good bread.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>From home oven to local markets</h3>
+          <p>
+            What began as a home baking hobby quickly became something more. Friends, family, and neighbors kept coming back for the fresh loaves and cinnamon rolls, and doors started opening to pop up events and markets.
+          </p>
+          <p>
+            Today, Risen &amp; Baked is focused on small batch, hand crafted bakes that feel special enough for celebrations and comforting enough for everyday moments.
+          </p>
+          <ul class="about-list">
+            <li>
+              <span class="about-dot"></span>
+              <span>Slow fermented sourdough made with simple, quality ingredients.</span>
+            </li>
+            <li>
+              <span class="about-dot"></span>
+              <span>Thoughtful recipes that balance flavor, texture, and a beautiful finish.</span>
+            </li>
+            <li>
+              <span class="about-dot"></span>
+              <span>Faith filled approach that sees every bake as a way to serve and encourage.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about-side">
+          <div class="about-pill">
+            <span>🕊</span>
+            <span>Baking is our way to reflect the goodness of God.</span>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-card">
+              <span>Small batch only</span>
+              <span>Each order is prepared in limited quantities for the freshest experience.</span>
+            </div>
+            <div class="stat-card">
+              <span>Market ready</span>
+              <span>Perfect for pop ups, church events, and community gatherings.</span>
+            </div>
+            <div class="stat-card">
+              <span>Hand finished</span>
+              <span>Every loaf, roll, and bar is finished with care and intention.</span>
+            </div>
+            <div class="stat-card">
+              <span>Locally rooted</span>
+              <span>Based in Orange County and excited to serve nearby communities.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Signature Bakes -->
+  <section id="bakes">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Signature bakes</div>
+        <h2 class="section-title">What we love to bake</h2>
+        <p class="section-subtitle">
+          These are the items people ask for again and again. Exact menus may vary by season and event.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <div class="card-tag">Sourdough</div>
+          <h3 class="card-title">Artisan Sourdough Loaf</h3>
+          <p class="card-body">
+            A slow fermented, crusty on the outside and soft on the inside sourdough loaf. Perfect for toasting, sandwiches, or serving alongside dinner.
+          </p>
+          <div class="card-foot">
+            <span class="chip">Market staple</span>
+            <span>Available most events</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Cinnamon rolls</div>
+          <h3 class="card-title">Small Batch Cinnamon Rolls</h3>
+          <p class="card-body">
+            Soft, fluffy rolls swirled with cinnamon sugar and finished with a smooth, sweet glaze. Ideal for brunch tables, birthdays, or gifting.
+          </p>
+          <div class="card-foot">
+            <span class="chip">Best seller</span>
+            <span>Perfect to share</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Seasonal bakes</div>
+          <h3 class="card-title">Rotating Treats &amp; Specials</h3>
+          <p class="card-body">
+            Depending on the season you will find items like brownies, cookie bars, flavored loaves, and other treats that pair with coffee and conversation.
+          </p>
+          <div class="card-foot">
+            <span class="chip">Seasonal</span>
+            <span>Ask about current menu</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Markets & Pop Ups -->
+  <section id="markets" class="markets">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Find us</div>
+        <h2 class="section-title">Markets, pop ups, and events</h2>
+        <p class="section-subtitle">
+          Risen &amp; Baked loves showing up where community gathers. Below is a sample of the types of events we serve.
+        </p>
+      </div>
+
+      <div class="markets-inner">
+        <div>
+          <ul class="markets-list">
+            <li class="market-item">
+              <div class="market-item-main">
+                <span class="market-name">Local maker markets</span>
+                <span class="market-detail">Weekend events featuring small businesses, artisans, and food vendors.</span>
+              </div>
+              <div class="market-tag">Community events</div>
+            </li>
+            <li class="market-item">
+              <div class="market-item-main">
+                <span class="market-name">Church &amp; ministry gatherings</span>
+                <span class="market-detail">Perfect for special services, holiday events, and fellowship nights.</span>
+              </div>
+              <div class="market-tag">Faith based</div>
+            </li>
+            <li class="market-item">
+              <div class="market-item-main">
+                <span class="market-name">Pop ups &amp; collabs</span>
+                <span class="market-detail">Partner events with local coffee shops, creatives, and small brands.</span>
+              </div>
+              <div class="market-tag">Collaboration</div>
+            </li>
+            <li class="market-item">
+              <div class="market-item-main">
+                <span class="market-name">Private orders</span>
+                <span class="market-detail">Bakes for birthdays, showers, small gatherings, and gifting.</span>
+              </div>
+              <div class="market-tag">By inquiry</div>
+            </li>
+          </ul>
+          <p class="markets-note">
+            For current dates and locations, visit our Instagram or send us a quick message with your event details.
+          </p>
+        </div>
+
+        <div class="markets-side">
+          <div class="markets-side-inner">
+            <h3>Hosting an event and want fresh bakes?</h3>
+            <p>
+              Share your date, location, and what you are dreaming up for your table. We will let you know our availability and options that fit your gathering.
+            </p>
+            <a href="#contact" class="btn btn-primary">Inquire for an event</a>
+            <p class="form-note" style="margin-top:0.6rem;">
+              We currently bake in limited quantities, so advance notice is helpful.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Kind words</div>
+        <h2 class="section-title">Loved by our community</h2>
+        <p class="section-subtitle">
+          Here are a few examples of the feedback Risen &amp; Baked receives from customers and market visitors.
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            Risen &amp; Baked is something special. I tried the sourdough loaf first and was blown away by how fresh and flavorful it was. You can taste the care in every slice.
+          </p>
+          <div>
+            <div class="review-author">Market customer</div>
+            <div class="review-meta">Sourdough Loaf</div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            The cinnamon roll was soft, warm, and topped with just the right amount of sweetness. I am planning to order a whole tray for our next family brunch.
+          </p>
+          <div>
+            <div class="review-author">First time buyer</div>
+            <div class="review-meta">Cinnamon Roll</div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            The bakes look beautiful on the table and taste even better. Risen &amp; Baked is our go to for treats when we want to bless guests in a meaningful way.
+          </p>
+          <div>
+            <div class="review-author">Event host</div>
+            <div class="review-meta">Assorted Bakes</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Photo highlights</div>
+        <h2 class="section-title">A peek at the bakes</h2>
+        <p class="section-subtitle">
+          Replace these placeholders with your own photos of loaves, cinnamon rolls, market tables, and behind the scenes moments.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gallery-label">Sourdough</div>
+            <div class="gallery-title">Freshly baked loaf</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gallery-label">Cinnamon rolls</div>
+            <div class="gallery-title">Glazed and ready</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gallery-label">Market table</div>
+            <div class="gallery-title">Pop up display</div>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <div class="gallery-inner">
+            <div class="gallery-label">Behind the scenes</div>
+            <div class="gallery-title">From dough to bake</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">Contact</div>
+        <h2 class="section-title">Let is plan something sweet</h2>
+        <p class="section-subtitle">
+          Share a little about what you are looking for and we will follow up with details, availability, and next steps.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-text">
+            Whether you are planning a market, a church event, or gathering friends and family, Risen &amp; Baked would be honored to be at your table.
+          </div>
+          <ul class="contact-list">
+            <li><span>Location:</span> Orange County, California</li>
+            <li><span>Order lead time:</span> Limited small batch baking. Advance notice is recommended.</li>
+            <li><span>Instagram:</span> @risenandbaked</li>
+          </ul>
+
+          <div class="social-row">
+            <a href="https://www.instagram.com/risenandbaked" target="_blank" rel="noreferrer" class="social-pill">
+              <span>📸</span>
+              <span>Follow on Instagram</span>
+            </a>
+            <a href="#top" class="social-pill">
+              <span>↑</span>
+              <span>Back to top</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Inquire about an order or event</h3>
+          <form id="contact-form">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com">
+            </div>
+            <div class="form-group">
+              <label for="details">What are you dreaming up?</label>
+              <textarea id="details" name="details" placeholder="Share your event date, location, and what you would like to order."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send inquiry</button>
+            <div class="form-note">
+              This is an example form. Connect it to your email or form service to receive submissions.
+            </div>
+            <div class="form-success" id="form-success">
+              Thank you for your message. This demo form does not send email, but your layout is working.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Risen &amp; Baked. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const headerEl = document.querySelector("header");
+    const navToggle = document.querySelector(".nav-toggle");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    navToggle.addEventListener("click", function () {
+      headerEl.classList.toggle("nav-open");
+    });
+
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        headerEl.classList.remove("nav-open");
+      });
+    });
+
+    // Contact form demo handler
+    const contactForm = document.getElementById("contact-form");
+    const successMessage = document.getElementById("form-success");
+
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      successMessage.style.display = "block";
+      contactForm.reset();
+      setTimeout(() => {
+        successMessage.style.display = "none";
+      }, 4000);
+    });
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
