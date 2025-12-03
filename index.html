@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Risen &amp; Baked | Small Batch Sourdough &amp; Bakes</title>
+  <title>Risen &amp; Baked | Risen with purpose. Baked with love.</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Risen &amp; Baked is a small batch, faith driven bakery serving artisan sourdough and handcrafted treats at local markets and pop ups in Orange County.">
+  <meta name="description" content="Risen &amp; Baked is a small batch, faith based bakery serving artisan sourdough, cinnamon rolls, and homemade treats at local markets and pop ups. Risen with purpose. Baked with love.">
   <!-- Google Font: Poppins -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
@@ -71,6 +71,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem 0;
+      position: relative;
     }
 
     .nav-brand {
@@ -80,17 +81,21 @@
     }
 
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
+      overflow: hidden;
       background: radial-gradient(circle at 20% 20%, var(--pink), var(--dark-pink));
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.05rem;
       box-shadow: 0 8px 18px rgba(237, 100, 144, 0.45);
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .brand-text {
@@ -237,11 +242,14 @@
       font-size: 0.95rem;
       color: var(--muted);
       max-width: 32rem;
-      margin-bottom: 1.4rem;
+      margin-bottom: 0.6rem;
     }
 
-    .hero-subtitle strong {
-      color: var(--text);
+    .hero-motto {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--dark-pink);
+      margin-bottom: 1.4rem;
     }
 
     .hero-cta {
@@ -297,7 +305,9 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 0% 0%, rgba(255, 218, 225, 0.55), transparent 55%), radial-gradient(circle at 100% 100%, rgba(205, 232, 253, 0.65), transparent 55%);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255, 218, 225, 0.55), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(205, 232, 253, 0.65), transparent 55%);
       opacity: 0.7;
       pointer-events: none;
     }
@@ -329,28 +339,21 @@
 
     .hero-bake-photo {
       border-radius: 16px;
-      background: linear-gradient(145deg, #ffe5eb, #fff8fa);
+      background: #fff;
       padding: 0.3rem;
       box-shadow: 0 12px 32px rgba(126, 86, 82, 0.16);
     }
 
-    .photo-placeholder {
+    .hero-bake-photo-inner {
       border-radius: 12px;
-      background: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.8) 0, rgba(255, 255, 255, 0.8) 5px, rgba(255, 218, 225, 0.7) 5px, rgba(255, 218, 225, 0.7) 10px);
-      padding: 1.8rem 0.8rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      gap: 0.25rem;
+      overflow: hidden;
     }
 
-    .photo-placeholder span {
-      font-weight: 600;
-      color: var(--dark-pink);
+    .hero-bake-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .hero-bake-copy h3 {
@@ -467,11 +470,18 @@
       margin-bottom: 0.7rem;
     }
 
+    .about-motto {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark-pink);
+      margin-top: 0.4rem;
+    }
+
     .about-list {
       list-style: none;
       display: grid;
       gap: 0.4rem;
-      margin-top: 0.4rem;
+      margin-top: 0.7rem;
     }
 
     .about-list li {
@@ -731,10 +741,18 @@
     .gallery-item {
       border-radius: 16px;
       overflow: hidden;
-      background: linear-gradient(135deg, #FFDAE1, #CDE8FD);
       height: 140px;
       position: relative;
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.06);
+      background: linear-gradient(135deg, #FFDAE1, #CDE8FD);
+    }
+
+    .gallery-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .gallery-inner {
@@ -745,19 +763,82 @@
       flex-direction: column;
       justify-content: flex-end;
       font-size: 0.8rem;
-      color: #4a3939;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%);
+      color: #ffffff;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.55) 100%);
     }
 
     .gallery-label {
       font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.13em;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .gallery-title {
       font-weight: 600;
+    }
+
+    /* FAQs */
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .faq-item {
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .faq-question span {
+      padding-right: 0.75rem;
+    }
+
+    .faq-question span:first-child {
+      flex: 1;
+    }
+
+    .faq-icon {
+      font-size: 1.1rem;
+      color: var(--dark-pink);
+      flex-shrink: 0;
+      margin-left: auto;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: max-height 0.22s ease-out, padding-bottom 0.2s ease-out;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 260px;
+      padding-bottom: 0.9rem;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
     }
 
     /* Contact */
@@ -945,7 +1026,7 @@
       }
 
       header.nav-open .nav-links {
-        max-height: 220px;
+        max-height: 260px;
         opacity: 1;
         transform: scaleY(1);
         pointer-events: auto;
@@ -1022,10 +1103,13 @@
     <div class="container">
       <nav class="nav">
         <a href="#top" class="nav-brand">
-          <div class="brand-mark">RB</div>
+          <div class="brand-mark">
+            <!-- Logo -->
+            <img src="https://static-production.bakesy.app/9tu5sq68vpi5ufnc11xqzqn7r7cr" alt="Risen &amp; Baked logo">
+          </div>
           <div class="brand-text">
             <span>Risen &amp; Baked</span>
-            <span>Small Batch • Faith Driven</span>
+            <span>Risen with purpose. Baked with love.</span>
           </div>
         </a>
 
@@ -1035,6 +1119,7 @@
           <a href="#markets">Markets</a>
           <a href="#reviews">Reviews</a>
           <a href="#gallery">Photos</a>
+          <a href="#faqs">FAQs</a>
           <a href="#contact">Contact</a>
         </div>
 
@@ -1059,11 +1144,14 @@
         <div class="hero-copy">
           <div class="hero-kicker">Artisan sourdough &amp; treats</div>
           <h1 class="hero-title">
-            Small batch bakes that are <span>made with care</span> and rooted in faith.
+            Small batch bakes that are <span>made with love</span> and rooted in purpose.
           </h1>
           <p class="hero-subtitle">
             Risen &amp; Baked is a home based bakery crafting slow fermented sourdough loaves, soft cinnamon rolls, and sweet treats that point back to the goodness of God.
           </p>
+          <div class="hero-motto">
+            Risen with purpose. Baked with love.
+          </div>
           <div class="hero-cta">
             <a href="#bakes" class="btn btn-primary">View signature bakes</a>
             <a href="#markets" class="btn btn-outline">Find us at a market</a>
@@ -1082,24 +1170,24 @@
           <div class="hero-card">
             <div class="hero-card-inner">
               <div class="hero-tag">
-                ✨ Featured Bake • Cinnamon Roll
+                ✨ Featured Bake • Sourdough
               </div>
 
               <div class="hero-bake">
                 <div class="hero-bake-photo">
-                  <div class="photo-placeholder">
-                    <span>Cinnamon roll photo</span>
-                    <div>Replace this box with your own image.</div>
+                  <div class="hero-bake-photo-inner">
+                    <!-- Sourdough photo -->
+                    <img src="https://static-production.bakesy.app/9n4mcd5fqfvf2o8t7e9hipi9jk0n" alt="Risen &amp; Baked artisan sourdough loaf">
                   </div>
                 </div>
                 <div class="hero-bake-copy">
-                  <h3>Soft, warm, and perfectly sweet</h3>
+                  <h3>Crusty outside, soft and tender inside</h3>
                   <p>
-                    Our small batch cinnamon rolls are baked to order with pillowy dough, rich cinnamon filling, and a smooth glaze.
+                    Our artisan sourdough loaves are slow fermented for flavor, baked to a golden crust, and perfect for sharing around the table.
                   </p>
                   <div class="hero-badge-row">
-                    <span class="pill">Perfect for weekend brunch</span>
-                    <span class="pill">Market best seller</span>
+                    <span class="pill">Slow fermented</span>
+                    <span class="pill">Market favorite</span>
                   </div>
                   <div class="hero-note">
                     “You can tell every item is made with care.”
@@ -1131,31 +1219,41 @@
         <div class="section-kicker">Our story</div>
         <h2 class="section-title">Baked in faith. Shared with joy.</h2>
         <p class="section-subtitle">
-          Risen &amp; Baked started with a simple loaf of sourdough and a desire to bless others through hospitality, creativity, and good bread.
+          A small, faith based bakery with a big heart for good bread, good treats, and the goodness of God.
         </p>
       </div>
 
       <div class="about-grid">
         <div class="about-card">
-          <h3>From home oven to local markets</h3>
+          <h3>Meet Sydney from Risen &amp; Baked</h3>
           <p>
-            What began as a home baking hobby quickly became something more. Friends, family, and neighbors kept coming back for the fresh loaves and cinnamon rolls, and doors started opening to pop up events and markets.
+            Welcome to Risen &amp; Baked - a small, faith based bakery serving up sourdough and homemade treats.
           </p>
           <p>
-            Today, Risen &amp; Baked is focused on small batch, hand crafted bakes that feel special enough for celebrations and comforting enough for everyday moments.
+            I am Sydney, the baker behind the fun. What started as a fun hobby turned into my dream business. Here, we believe bread not only nourishes your body, but your soul.
           </p>
+          <p>
+            “Then Jesus declared, ‘I am the bread of life. Whoever comes to me will never go hungry, and whoever believes in me will never be thirsty.’ John 6:35 ✝️
+          </p>
+          <p>
+            And a little carbs never hurt anyone anyways, right? 🍞🍪
+          </p>
+          <div class="about-motto">
+            Risen with purpose. Baked with love. ❤️
+          </div>
+
           <ul class="about-list">
             <li>
               <span class="about-dot"></span>
-              <span>Slow fermented sourdough made with simple, quality ingredients.</span>
+              <span>Small batch sourdough and treats made fresh in a home based bakery.</span>
             </li>
             <li>
               <span class="about-dot"></span>
-              <span>Thoughtful recipes that balance flavor, texture, and a beautiful finish.</span>
+              <span>Recipes that are cozy, comforting, and perfect for sharing with people you love.</span>
             </li>
             <li>
               <span class="about-dot"></span>
-              <span>Faith filled approach that sees every bake as a way to serve and encourage.</span>
+              <span>Baking that points back to Jesus, the true bread of life.</span>
             </li>
           </ul>
         </div>
@@ -1312,7 +1410,7 @@
         <div class="section-kicker">Kind words</div>
         <h2 class="section-title">Loved by our community</h2>
         <p class="section-subtitle">
-          Here are a few examples of the feedback Risen &amp; Baked receives from customers and market visitors.
+          Here are a few examples of the feedback Risen &amp; Baked receives from customers and market visitors. You can swap or add more from your reviews page.
         </p>
       </div>
 
@@ -1320,22 +1418,11 @@
         <article class="review">
           <div class="review-stars">★★★★★</div>
           <p class="review-text">
-            Risen &amp; Baked is something special. I tried the sourdough loaf first and was blown away by how fresh and flavorful it was. You can taste the care in every slice.
+            Risen &amp; Baked is something special. I tried the sourdough loaf first and was blown away by how fresh, flavorful, and perfectly baked it was. Today I tried the cinnamon bun and it tasted amazing. You can tell every item is made with care.
           </p>
           <div>
             <div class="review-author">Market customer</div>
-            <div class="review-meta">Sourdough Loaf</div>
-          </div>
-        </article>
-
-        <article class="review">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">
-            The cinnamon roll was soft, warm, and topped with just the right amount of sweetness. I am planning to order a whole tray for our next family brunch.
-          </p>
-          <div>
-            <div class="review-author">First time buyer</div>
-            <div class="review-meta">Cinnamon Roll</div>
+            <div class="review-meta">Sourdough loaf &amp; cinnamon bun</div>
           </div>
         </article>
 
@@ -1346,7 +1433,18 @@
           </p>
           <div>
             <div class="review-author">Event host</div>
-            <div class="review-meta">Assorted Bakes</div>
+            <div class="review-meta">Assorted bakes</div>
+          </div>
+        </article>
+
+        <article class="review">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            You can taste the love and intention in every bite. The sourdough, cookies, and cinnamon rolls were all a hit, and everyone asked where they came from.
+          </p>
+          <div>
+            <div class="review-author">Family gathering</div>
+            <div class="review-meta">Sourdough, cookies, and rolls</div>
           </div>
         </article>
       </div>
@@ -1360,33 +1458,112 @@
         <div class="section-kicker">Photo highlights</div>
         <h2 class="section-title">A peek at the bakes</h2>
         <p class="section-subtitle">
-          Replace these placeholders with your own photos of loaves, cinnamon rolls, market tables, and behind the scenes moments.
+          These slots are ready for your photos. Images here use your sourdough and cookie shots, with space for cinnamon rolls and behind the scenes.
         </p>
       </div>
 
       <div class="gallery-grid">
+        <!-- Sourdough -->
         <div class="gallery-item">
+          <img
+            class="gallery-photo"
+            src="https://static-production.bakesy.app/9n4mcd5fqfvf2o8t7e9hipi9jk0n"
+            alt="Artisan sourdough loaf from Risen &amp; Baked"
+          >
           <div class="gallery-inner">
             <div class="gallery-label">Sourdough</div>
             <div class="gallery-title">Freshly baked loaf</div>
           </div>
         </div>
+        <!-- Cookies -->
+        <div class="gallery-item">
+          <img
+            class="gallery-photo"
+            src="https://static-production.bakesy.app/93co9bl2wu385cphco88p0hmmusi"
+            alt="Cookies from Risen &amp; Baked"
+          >
+          <div class="gallery-inner">
+            <div class="gallery-label">Cookies</div>
+            <div class="gallery-title">Sweet batch for sharing</div>
+          </div>
+        </div>
+        <!-- Cinnamon rolls placeholder (swap image when you have the URL) -->
         <div class="gallery-item">
           <div class="gallery-inner">
             <div class="gallery-label">Cinnamon rolls</div>
-            <div class="gallery-title">Glazed and ready</div>
+            <div class="gallery-title">Soft, warm, and glazed</div>
           </div>
         </div>
-        <div class="gallery-item">
-          <div class="gallery-inner">
-            <div class="gallery-label">Market table</div>
-            <div class="gallery-title">Pop up display</div>
-          </div>
-        </div>
+        <!-- BTS -->
         <div class="gallery-item">
           <div class="gallery-inner">
             <div class="gallery-label">Behind the scenes</div>
             <div class="gallery-title">From dough to bake</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faqs">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker">FAQs</div>
+        <h2 class="section-title">Common questions</h2>
+        <p class="section-subtitle">
+          Here are some helpful details about ordering, pickup, and how Risen &amp; Baked works. You can adjust this copy to match your Bakesy FAQ page.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>How do I place an order?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            For most weeks, orders are taken through posted market dates or special order announcements on Instagram. When pre orders are open, you can reserve your bakes through the link in bio. For custom or event inquiries, use the form on this page and share your date, quantity, and what you are looking for.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Where are you located and do you offer pickup?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Risen &amp; Baked is a home based bakery in Orange County, California. Exact pickup details are shared once an order is confirmed. Many bakes are also available at local markets and pop ups that we announce on Instagram.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>How far in advance should I order?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Because everything is baked in small batches, it is best to inquire at least one to two weeks before your event or desired date, especially for larger orders. Market pre orders will include deadlines in the announcement so you know when to reserve your spot.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Do you offer delivery?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Delivery may be available for certain events or orders within a limited radius, based on schedule and order size. Include your location in the inquiry form and we will let you know what options are available.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span>Can you accommodate allergies or special dietary needs?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Some items may be made without certain ingredients, but all bakes are prepared in the same home kitchen where common allergens such as wheat, dairy, eggs, and nuts may be present. If you have a serious allergy, please mention it in your message so we can advise if our products are a good fit.
           </div>
         </div>
       </div>
@@ -1398,7 +1575,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker">Contact</div>
-        <h2 class="section-title">Let is plan something sweet</h2>
+        <h2 class="section-title">Let us plan something sweet</h2>
         <p class="section-subtitle">
           Share a little about what you are looking for and we will follow up with details, availability, and next steps.
         </p>
@@ -1459,9 +1636,10 @@
   <footer>
     <div class="container">
       <div class="footer-inner">
-        <div>© <span id="year"></span> Risen &amp; Baked. All rights reserved.</div>
+        <div>© <span id="year"></span> Risen &amp; Baked. Risen with purpose. Baked with love.</div>
         <div class="footer-links">
           <a href="#top">Back to top</a>
+          <a href="#faqs">FAQs</a>
           <a href="#contact">Contact</a>
         </div>
       </div>
@@ -1499,6 +1677,20 @@
 
     // Footer year
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // FAQ accordion
+    const faqItems = document.querySelectorAll(".faq-item");
+
+    faqItems.forEach(item => {
+      const btn = item.querySelector(".faq-question");
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+        faqItems.forEach(i => i.classList.remove("open"));
+        if (!isOpen) {
+          item.classList.add("open");
+        }
+      });
+    });
   </script>
 
 </body>
